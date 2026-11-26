@@ -1,14 +1,9 @@
 import type { NextConfig } from "next";
 
-// Reels, posters and logos uploaded through the admin panel live in Supabase Storage.
-const supabaseHost = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).hostname : undefined;
-
+// No `images` config on purpose: the site uses plain <img> tags (no next/image optimizer), because
+// the optimizer counts against the hosting free tier. Uploads are compressed in the admin instead.
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: supabaseHost
-      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
-      : [],
-  },
+  redirects: async () => [{ source: "/career", destination: "/careers", permanent: true }],
 };
 
 export default nextConfig;

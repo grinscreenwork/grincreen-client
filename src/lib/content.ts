@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { CaseStudy, Poster, Reel, Stat, Testimonial, Visual } from "./content-types";
+import type { CaseStudy, Job, Poster, Reel, Stat, Testimonial, Visual } from "./content-types";
 
 /* ─── Row → UI mapping ────────────────────────────────────────── */
 
@@ -67,6 +67,18 @@ function toTestimonial(r: Row): Testimonial {
   };
 }
 
+function toJob(r: Row): Job {
+  const mode = r.work_mode === "remote" || r.work_mode === "hybrid" ? r.work_mode : "onsite";
+  return {
+    id: String(r.id),
+    title: String(r.title),
+    workMode: mode,
+    jobType: s(r.job_type),
+    location: s(r.location),
+    applyUrl: String(r.apply_url),
+  };
+}
+
 /* ─── Fetchers (server-side; empty list if the database is unreachable) ── */
 
 async function rows(table: string, featuredOnly: boolean): Promise<Row[]> {
@@ -99,6 +111,12 @@ export async function getPosters(): Promise<Poster[]> {
 
 export async function getCaseStudies(featuredOnly = false): Promise<CaseStudy[]> {
   return (await rows("gs_case_studies", featuredOnly)).map(toCaseStudy);
+}
+
+export async function getJobs(): Promise<Job[]> {
+  return (await rows("gs_jobs", false))
+    .map(toJob)
+    .filter((j) => /^https:\/\//i.test(j.applyUrl)); // defence in depth: only ever link to https
 }
 
 export async function getTestimonials(featuredOnly = false): Promise<Testimonial[]> {

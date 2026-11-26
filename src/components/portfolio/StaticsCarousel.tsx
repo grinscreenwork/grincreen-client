@@ -2,7 +2,6 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useMemo } from "react";
-import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import type { Poster } from "@/lib/content-types";
 
@@ -47,13 +46,12 @@ export function StaticsCarousel({ posters }: { posters: Poster[] }) {
         {slides.map((slide, i) => (
           <div key={`${slide.src}-${i}`} className="flex-none w-[60%] sm:w-[30%] md:w-[22%]">
             <div className="relative rounded-lg overflow-hidden" style={{ aspectRatio: "3/4" }}>
-              <Image
+              <img
                 src={slide.src}
                 alt={slide.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 60vw, (max-width: 1024px) 30vw, 22vw"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading={i < 5 ? "eager" : "lazy"}
+                decoding="async"
               />
             </div>
           </div>

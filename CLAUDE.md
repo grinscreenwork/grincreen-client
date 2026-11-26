@@ -338,6 +338,7 @@ existing `videos` / `images` / `reels` / `kashful` buckets. Schema lives in the 
 | `gs_case_studies` | full write-up, `featured` = portfolio | `/case-studies` (all), portfolio (featured) |
 | `gs_testimonials` | name, org, photo, quote | `/testimonials` (all), home + portfolio (featured) |
 | `gs_bookings` | read, set status, add notes, resend emails | submitted from `/book` |
+| `gs_jobs` | job title, work mode, type, location, apply link | `/careers` (published only) |
 | `gs_notification_recipients` | owners who get booking alerts | n/a |
 
 Storage buckets (public read): `grinscreen-reels` (videos), `grinscreen-images` (covers, posters, logos, photos).
@@ -346,7 +347,7 @@ Storage buckets (public read): `grinscreen-reels` (videos), `grinscreen-images` 
 
 - Client uses the **publishable key**. RLS lets it `select` published rows and `insert` a booking, nothing else.
 - Admin uses the **secret key on the server only** (`SUPABASE_SECRET_KEY`, never `NEXT_PUBLIC_`). Every route except `/login`
-  is gated by `src/proxy.ts` (signed 24h JWT cookie issued after Supabase Auth email+password login; any user of the Supabase project's Auth can sign in, and login is refused while public sign-ups are enabled, since anyone could then register as admin) and every server action / route handler re-checks the session.
+  is gated by `src/proxy.ts` (signed 24h JWT cookie issued after Supabase Auth email+password login; any user in the Supabase project's Auth can sign in. Recommended hardening: turn off public sign-ups in Supabase so only users you create can exist) and every server action / route handler re-checks the session.
 - Uploads go browser -> Supabase Storage via a short-lived signed URL from `/api/upload/sign`.
 - Freshness: after each change the admin POSTs `CLIENT_SITE_URL/api/revalidate` with `REVALIDATE_SECRET` (same value in both
   apps). Client pages also self-refresh every 60 s.
@@ -358,3 +359,11 @@ with `x-notify-secret: NOTIFY_SECRET`. The **admin** app (which holds the Gmail 
 (1) a confirmation to the customer and (2) an alert to every active row in `gs_notification_recipients`, via Gmail SMTP
 (`GMAIL_USER` + `GMAIL_APP_PASSWORD`, an App Password). Outcome is stored on the booking (`notified_at`, `notify_error`);
 the Bookings page can resend. Owners are managed on the admin's Notifications page. Gmail credentials only ever live in the admin app.
+
+### Images
+
+Do **not** use `next/image` (its optimizer counts against the hosting free tier). Use plain `<img>` with `loading="lazy"`, `decoding="async"` and explicit `width`/`height` or an aspect-ratio box so nothing shifts. Uploaded images are already resized + compressed to WebP in the admin, and the `@next/next/no-img-element` lint rule is switched off on purpose. There is no `images` block in `next.config.ts`.
+
+### Ordering
+
+Reels, posters, case studies, testimonials and careers are ordered by dragging rows on their admin pages (`src/components/SortableList.tsx`, built on dnd-kit: mouse, touch and keyboard). Dropping saves `sort_order = position` for every row via `applyOrder()` in `src/lib/reorder.ts`; the public site sorts by `sort_order` ascending, so first in the admin list = first on the website. New items are created with the lowest `sort_order`, so they start at the top. There is deliberately no manual "Order" number field.

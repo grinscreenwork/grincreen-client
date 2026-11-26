@@ -42,7 +42,6 @@ function ShowcaseCard({
     <div className="relative overflow-hidden rounded-lg bg-surface" style={{ aspectRatio: aspectCss(reel.aspect) }}>
       {/* Poster — always rendered; fades once video is decoding */}
       {reel.poster && (
-      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={reel.poster}
         alt=""
@@ -173,7 +172,6 @@ export function ReelShowcase({ reels: showcaseReels }: { reels: Reel[] }) {
           <Reveal key={reel.id} delay={i * 0.07}>
             {prefersReduced ? (
               // Reduced motion: static poster only, no decoder at all
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={reel.poster}
                 alt={reel.title}

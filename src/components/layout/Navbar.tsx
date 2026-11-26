@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { usePathname } from "next/navigation";
@@ -13,6 +12,7 @@ const links = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -52,18 +52,20 @@ export function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center shrink-0" onClick={closeDrawer}>
-            <Image
+            <img
               src="/grinscreen/grinscreen-logo.png"
               alt="GrinScreen"
               width={180}
               height={48}
               className="h-10 w-auto object-contain"
-              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-8">
             {links.map((link) => (
               <Link
                 key={link.href}

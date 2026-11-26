@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Testimonial } from "@/lib/content-types";
 
 function initials(name: string) {
@@ -19,7 +18,7 @@ export function TestimonialCard({ t }: { t: Testimonial }) {
       <blockquote className="flex-1 text-[15px] leading-relaxed text-fg">{t.quote}</blockquote>
       <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
         {t.image ? (
-          <Image src={t.image} alt={`${t.name}, ${t.organization}`} width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" />
+          <img src={t.image} alt={`${t.name}, ${t.organization}`} width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
         ) : (
           <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-sm text-brand-bright">
             {initials(t.name)}

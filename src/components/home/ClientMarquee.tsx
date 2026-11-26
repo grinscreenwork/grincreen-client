@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { clients } from "@/data/clients";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -92,23 +91,25 @@ export function ClientMarquee() {
                 }}
               >
                 <div className="gs-logo-wrap">
-                  <Image
+                  <img
                     src={client.logo}
                     alt={client.name}
                     width={160}
                     height={80}
                     className="gs-logo-img gs-logo-white"
-                    unoptimized
+                    loading="lazy"
+                    decoding="async"
                   />
                   {client.logoColored && (
-                    <Image
+                    <img
                       src={client.logoColored}
                       alt=""
                       aria-hidden="true"
                       width={160}
                       height={80}
                       className="gs-logo-img gs-logo-colored"
-                      unoptimized
+                      loading="lazy"
+                      decoding="async"
                     />
                   )}
                 </div>
@@ -141,23 +142,25 @@ export function ClientMarquee() {
                 }}
               >
                 <div className="gs-logo-wrap">
-                  <Image
+                  <img
                     src={client.logo}
                     alt={client.name}
                     width={160}
                     height={80}
                     className="gs-logo-img gs-logo-white"
-                    unoptimized
+                    loading="lazy"
+                    decoding="async"
                   />
                   {client.logoColored && (
-                    <Image
+                    <img
                       src={client.logoColored}
                       alt=""
                       aria-hidden="true"
                       width={160}
                       height={80}
                       className="gs-logo-img gs-logo-colored"
-                      unoptimized
+                      loading="lazy"
+                      decoding="async"
                     />
                   )}
                 </div>

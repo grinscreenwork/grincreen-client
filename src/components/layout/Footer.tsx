@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { site } from "@/data/site";
 
 const navLinks = [
@@ -8,6 +7,7 @@ const navLinks = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
   { href: "/book", label: "Book a Call" },
 ];
@@ -20,12 +20,14 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <Image
+              <img
                 src="/grinscreen/logo.png"
                 alt="GrinScreen"
                 width={40}
                 height={40}
                 className="w-10 h-10 object-contain"
+                loading="lazy"
+                decoding="async"
               />
               <span className="font-display font-bold text-fg text-lg">GrinScreen</span>
             </Link>

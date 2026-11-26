@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { LazyVideo } from "@/components/media/LazyVideo";
 import type { CaseStudy, Stat, Visual } from "@/lib/content-types";
@@ -64,12 +63,12 @@ function VisualStrip({ visuals, inView }: { visuals: Visual[]; inView: boolean }
                 <LazyVideo src={v.src} poster={v.poster} title={v.alt} />
               ) : (
                 <div className="relative aspect-[4/5]">
-                  <Image
+                  <img
                     src={v.src}
                     alt={v.alt}
-                    fill
-                    sizes="(min-width: 1024px) 18vw, 30vw"
-                    className="object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               )}
@@ -111,13 +110,14 @@ function CaseStudyBlock({ cs }: { cs: CaseStudy }) {
           >
             {cs.logo && (
               <div className="bg-white rounded-lg px-2 py-1">
-                <Image
+                <img
                   src={cs.logo.src}
                   alt={cs.logo.alt}
                   width={100}
                   height={40}
                   className="h-8 w-auto object-contain"
-                  unoptimized
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

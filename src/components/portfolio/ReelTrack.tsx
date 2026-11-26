@@ -98,7 +98,6 @@ function DesktopReelCard({
       <div className="relative overflow-hidden bg-surface" style={{ aspectRatio: aspectCss(reel.aspect) }}>
         {/* Poster — always present; fades out only while video is decoding */}
         {reel.poster && (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={reel.poster}
             alt=""

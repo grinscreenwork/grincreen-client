@@ -106,7 +106,6 @@ export function LazyVideo({
         style={aspectStyle}
       >
         {poster && (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={poster}
             alt={title ?? "Video poster"}
@@ -133,7 +132,6 @@ export function LazyVideo({
     >
       {/* Poster shown until video is playing */}
       {poster && (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={poster}
           alt={title ?? ""}

@@ -7,7 +7,6 @@ import { ReelTrack } from "@/components/portfolio/ReelTrack";
 import { StaticsCarousel } from "@/components/portfolio/StaticsCarousel";
 import { CaseStudies } from "@/components/portfolio/CaseStudies";
 import { Reveal } from "@/components/ui/Reveal";
-import Image from "next/image";
 
 export const metadata: Metadata = pageMetadata({
   title: "Portfolio",
@@ -114,22 +113,22 @@ export default async function PortfolioPage() {
               <Reveal key={client.id} delay={Math.min(i * 0.03, 0.4)}>
                 <div className="group flex items-center justify-center p-3 rounded-xl cursor-pointer">
                   <div className="relative w-full" style={{ aspectRatio: "5/3" }}>
-                    <Image
+                    <img
                       src={client.logo}
                       alt={client.name}
-                      fill
-                      className="object-contain transition-opacity duration-300 group-hover:opacity-0"
-                      unoptimized
+                      className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
+                      loading="lazy"
+                      decoding="async"
                     />
                     {client.logoColored && (
-                      <Image
+                      <img
                         src={client.logoColored}
                         alt=""
                         aria-hidden="true"
-                        fill
-                        className="object-contain transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+                        className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 opacity-0 group-hover:opacity-100"
                         style={{ filter: "drop-shadow(0 0 8px rgba(22,193,56,0.25))" }}
-                        unoptimized
+                        loading="lazy"
+                        decoding="async"
                       />
                     )}
                   </div>

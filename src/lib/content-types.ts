@@ -44,6 +44,15 @@ export type CaseStudy = {
   visuals: Visual[];
 };
 
+export type Job = {
+  id: string;
+  title: string;
+  workMode: "onsite" | "remote" | "hybrid";
+  jobType?: string;
+  location?: string;
+  applyUrl: string;
+};
+
 export type Testimonial = {
   id: string;
   name: string;
