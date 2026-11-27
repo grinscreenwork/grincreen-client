@@ -34,7 +34,7 @@ export default async function TestimonialsPage() {
       <section className="px-6 pb-24">
         <div className="max-w-7xl mx-auto">
           {testimonials.length > 0 ? (
-            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
               {testimonials.map((t, i) => (
                 <li key={t.id}>
                   <Reveal delay={Math.min(i * 0.06, 0.3)} className="h-full">
@@ -61,7 +61,7 @@ export default async function TestimonialsPage() {
             Ready to be next?
           </h2>
           <Link
-            href="/book"
+            href="/contact#book"
             className="inline-flex rounded-full bg-brand-bright px-8 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-brand-glow"
           >
             Book a Free Call

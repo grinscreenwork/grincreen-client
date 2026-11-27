@@ -44,6 +44,20 @@ export type CaseStudy = {
   visuals: Visual[];
 };
 
+export type Client = {
+  id: string;
+  name: string;
+  logo: string;
+};
+
+export type Photo = {
+  id: string;
+  title?: string;
+  src: string;
+  width?: number;
+  height?: number;
+};
+
 export type Job = {
   id: string;
   title: string;

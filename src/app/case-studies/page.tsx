@@ -55,7 +55,7 @@ export default async function CaseStudiesPage() {
             Want results like these?
           </h2>
           <Link
-            href="/book"
+            href="/contact#book"
             className="inline-flex rounded-full bg-brand-bright px-8 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-brand-glow"
           >
             Book a Free Call

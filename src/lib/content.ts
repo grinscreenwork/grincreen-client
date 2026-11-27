@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { CaseStudy, Job, Poster, Reel, Stat, Testimonial, Visual } from "./content-types";
+import type { CaseStudy, Client, Job, Photo, Poster, Reel, Stat, Testimonial, Visual } from "./content-types";
 
 /* ─── Row → UI mapping ────────────────────────────────────────── */
 
@@ -67,6 +67,15 @@ function toTestimonial(r: Row): Testimonial {
   };
 }
 
+function toClient(r: Row): Client {
+  return { id: String(r.id), name: String(r.name), logo: String(r.logo_url) };
+}
+
+function toPhoto(r: Row): Photo {
+  const n = (v: unknown) => (typeof v === "number" && v > 0 ? v : undefined);
+  return { id: String(r.id), title: s(r.title), src: String(r.image_url), width: n(r.width), height: n(r.height) };
+}
+
 function toJob(r: Row): Job {
   const mode = r.work_mode === "remote" || r.work_mode === "hybrid" ? r.work_mode : "onsite";
   return {
@@ -111,6 +120,14 @@ export async function getPosters(): Promise<Poster[]> {
 
 export async function getCaseStudies(featuredOnly = false): Promise<CaseStudy[]> {
   return (await rows("gs_case_studies", featuredOnly)).map(toCaseStudy);
+}
+
+export async function getClients(): Promise<Client[]> {
+  return (await rows("gs_clients", false)).map(toClient);
+}
+
+export async function getPhotos(): Promise<Photo[]> {
+  return (await rows("gs_photos", false)).map(toPhoto);
 }
 
 export async function getJobs(): Promise<Job[]> {

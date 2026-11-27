@@ -30,7 +30,7 @@ export function CTA() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/book"
+              href="/contact#book"
               className="inline-flex px-8 py-4 rounded-full bg-brand-bright text-white font-semibold text-lg hover:bg-brand-glow transition-colors duration-200"
             >
               Book a Free Call

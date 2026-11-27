@@ -99,7 +99,7 @@ export function Hero({ reels: heroReels }: { reels: Reel[] }) {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/book"
+              href="/contact#book"
               className="px-7 py-3.5 rounded-full bg-brand-bright text-white font-semibold text-base hover:bg-brand-glow transition-colors duration-200"
             >
               Book a Free Call

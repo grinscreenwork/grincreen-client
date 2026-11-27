@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { clients } from "@/data/clients";
-import { getCaseStudies, getPosters, getReels, getTestimonials } from "@/lib/content";
+import { getCaseStudies, getClients, getPhotos, getPosters, getReels, getTestimonials } from "@/lib/content";
+import { ClientGrid } from "@/components/clients/ClientGrid";
+import { PhotoGrid } from "@/components/photography/PhotoGrid";
+import Link from "next/link";
 import { TestimonialsSection } from "@/components/testimonials/TestimonialsSection";
 import { ReelTrack } from "@/components/portfolio/ReelTrack";
 import { StaticsCarousel } from "@/components/portfolio/StaticsCarousel";
@@ -19,11 +21,13 @@ export const metadata: Metadata = pageMetadata({
 export const revalidate = 60;
 
 export default async function PortfolioPage() {
-  const [reels, posters, caseStudies, testimonials] = await Promise.all([
+  const [reels, posters, caseStudies, testimonials, clients, photos] = await Promise.all([
     getReels(),
     getPosters(),
     getCaseStudies(true),
     getTestimonials(true),
+    getClients(),
+    getPhotos(),
   ]);
 
   return (
@@ -86,58 +90,61 @@ export default async function PortfolioPage() {
       </section>
       )}
 
+      {/* Photography (added in the admin) */}
+      {photos.length > 0 && (
+        <section className="py-24 px-6">
+          <div className="max-w-7xl mx-auto">
+            <Reveal className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-mono text-brand-bright text-xs uppercase tracking-widest mb-4">Photography</p>
+                <h2 className="font-display font-bold text-fg" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+                  Frames worth
+                  <br />
+                  <span className="text-fg-muted">stopping for.</span>
+                </h2>
+              </div>
+              <Link
+                href="/photography"
+                className="shrink-0 self-start rounded-full border border-border px-6 py-3 text-sm font-medium text-fg-muted transition-colors duration-200 hover:border-brand-bright/50 hover:text-brand-bright md:self-auto"
+              >
+                See all photography →
+              </Link>
+            </Reveal>
+            <PhotoGrid photos={photos.slice(0, 8)} />
+          </div>
+        </section>
+      )}
+
       {/* Case Studies (featured ones; the rest live on /case-studies) */}
       <CaseStudies studies={caseStudies} showAllLink />
 
       {/* Featured testimonials */}
       <TestimonialsSection testimonials={testimonials} surface />
 
-      {/* Client wall */}
-      <section className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <Reveal className="mb-12">
-            <p className="font-mono text-brand-bright text-xs uppercase tracking-widest mb-4">
-              Our Clients
-            </p>
-            <h2
-              className="font-display font-bold text-fg"
-              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-            >
-              {clients.length}+ brands,
-              <br />
-              <span className="text-fg-muted">one goal.</span>
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-6">
-            {clients.map((client, i) => (
-              <Reveal key={client.id} delay={Math.min(i * 0.03, 0.4)}>
-                <div className="group flex items-center justify-center p-3 rounded-xl cursor-pointer">
-                  <div className="relative w-full" style={{ aspectRatio: "5/3" }}>
-                    <img
-                      src={client.logo}
-                      alt={client.name}
-                      className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {client.logoColored && (
-                      <img
-                        src={client.logoColored}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 opacity-0 group-hover:opacity-100"
-                        style={{ filter: "drop-shadow(0 0 8px rgba(22,193,56,0.25))" }}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+      {/* Client wall (logos are managed in the admin) */}
+      {clients.length > 0 && (
+        <section className="py-24 px-6">
+          <div className="max-w-7xl mx-auto">
+            <Reveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-mono text-brand-bright text-xs uppercase tracking-widest mb-4">Our Clients</p>
+                <h2 className="font-display font-bold text-fg" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+                  {clients.length}+ brands,
+                  <br />
+                  <span className="text-fg-muted">one goal.</span>
+                </h2>
+              </div>
+              <Link
+                href="/clients"
+                className="shrink-0 self-start rounded-full border border-border px-6 py-3 text-sm font-medium text-fg-muted transition-colors duration-200 hover:border-brand-bright/50 hover:text-brand-bright md:self-auto"
+              >
+                All clients →
+              </Link>
+            </Reveal>
+            <ClientGrid clients={clients} />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

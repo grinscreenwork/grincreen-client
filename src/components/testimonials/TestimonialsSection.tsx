@@ -35,7 +35,7 @@ export function TestimonialsSection({
           </Link>
         </Reveal>
 
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.slice(0, 6).map((t, i) => (
             <li key={t.id}>
               <Reveal delay={Math.min(i * 0.08, 0.3)} className="h-full">
