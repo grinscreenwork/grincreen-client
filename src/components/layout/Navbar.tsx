@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 
@@ -83,7 +82,7 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center shrink-0" onClick={closeDrawer}>
             <img
-              src="/grinscreen/grinscreen-logo.png"
+              src="/grinscreen/grinscreen-logo-sm.webp"
               alt="GrinScreen"
               width={180}
               height={48}
@@ -127,14 +126,10 @@ export function Navbar() {
                 </button>
               </div>
 
-              <AnimatePresence>
-                {menuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+              {menuOpen && (
+                  <div
+                    style={{ "--gs-d": "0.16s", "--gs-y": "6px" } as React.CSSProperties}
+                    className="gs-in absolute left-1/2 top-full -translate-x-1/2 pt-3"
                   >
                     <ul role="menu" className="min-w-48 overflow-hidden rounded-xl border border-border bg-surface/95 p-1.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)] backdrop-blur-md">
                       {portfolioMenu.map((item) => (
@@ -153,9 +148,8 @@ export function Navbar() {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+              )}
             </div>
 
             {after.map((l) => (
@@ -186,15 +180,10 @@ export function Navbar() {
       </header>
 
       {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="drawer"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-bg/95 backdrop-blur-xl flex flex-col overflow-y-auto pt-24 pb-10 px-8 md:hidden"
+      {open && (
+          <div
+            style={{ "--gs-y": "-8px" } as React.CSSProperties}
+            className="gs-in fixed inset-0 z-40 bg-bg/95 backdrop-blur-xl flex flex-col overflow-y-auto pt-24 pb-10 px-8 md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {before.map((link, i) => (
@@ -205,11 +194,10 @@ export function Navbar() {
               <DrawerLink link={{ href: "/portfolio", label: "Portfolio" }} index={1} active={pathname === "/portfolio"} onClick={closeDrawer} />
               <div className="mb-1 ml-1 flex flex-col border-l border-border pl-5">
                 {portfolioMenu.slice(1).map((item, i) => (
-                  <motion.div
+                  <div
                     key={item.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.12 + i * 0.05, duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="gs-in"
+                    style={{ "--gs-x": "-12px", "--gs-y": "0px", "--gs-delay": `${0.12 + i * 0.05}s` } as React.CSSProperties}
                   >
                     <Link
                       href={item.href}
@@ -218,7 +206,7 @@ export function Navbar() {
                     >
                       {item.label}
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -226,7 +214,7 @@ export function Navbar() {
                 <DrawerLink key={link.href} link={link} index={i + 2} active={pathname === link.href} onClick={closeDrawer} />
               ))}
 
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mt-8">
+              <div className="gs-in mt-8" style={{ "--gs-y": "0px", "--gs-delay": "0.4s" } as React.CSSProperties}>
                 <Link
                   href={BOOK_HREF}
                   onClick={closeDrawer}
@@ -234,18 +222,17 @@ export function Navbar() {
                 >
                   Book a Call
                 </Link>
-              </motion.div>
+              </div>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   );
 }
 
 function DrawerLink({ link, index, active, onClick }: { link: Item; index: number; active: boolean; onClick: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.06, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+    <div className="gs-in" style={{ "--gs-x": "-16px", "--gs-y": "0px", "--gs-d": "0.3s", "--gs-delay": `${index * 0.06}s` } as React.CSSProperties}>
       <Link
         href={link.href}
         onClick={onClick}
@@ -253,6 +240,6 @@ function DrawerLink({ link, index, active, onClick }: { link: Item; index: numbe
       >
         {link.label}
       </Link>
-    </motion.div>
+    </div>
   );
 }

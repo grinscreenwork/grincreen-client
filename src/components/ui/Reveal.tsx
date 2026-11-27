@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef } from "react";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -10,32 +9,36 @@ interface RevealProps {
   direction?: "up" | "left" | "none";
 }
 
+/** Fade/slide in on scroll, in plain CSS + one IntersectionObserver (no animation library). */
 export function Reveal({ children, className, delay = 0, direction = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const variants = {
-    hidden: prefersReduced
-      ? { opacity: 0 }
-      : {
-          opacity: 0,
-          y: direction === "up" ? 24 : 0,
-          x: direction === "left" ? -24 : 0,
-        },
-    visible: { opacity: 1, y: 0, x: 0 },
-  };
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          // let the hidden state paint first, so the transition runs
+          requestAnimationFrame(() => el.classList.add("gs-revealed"));
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -80px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const style = {
+    "--gs-y": direction === "up" ? "24px" : "0px",
+    "--gs-x": direction === "left" ? "-24px" : "0px",
+    "--gs-delay": `${delay}s`,
+  } as React.CSSProperties;
 
   return (
-    <motion.div
-      ref={ref}
-      variants={variants}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
-      className={className}
-    >
+    <div ref={ref} className={`gs-reveal-hidden ${className ?? ""}`} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }

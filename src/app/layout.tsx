@@ -102,6 +102,9 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <noscript>
+          <style>{".gs-reveal-hidden{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <MetaPixel />
         <SmoothScroll>
           <Navbar />

@@ -2,53 +2,61 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { Reel } from "@/lib/content-types";
 
 const CYCLE_INTERVAL = 8000; // 8 seconds per reel
+const PREFETCH_AFTER = 3000; // start fetching the next reel this long after the current one begins
 
 export function Hero({ reels: heroReels }: { reels: Reel[] }) {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [fadingIndex, setFadingIndex] = useState<number | null>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Only reels in this set have a <video> in the page. The first one loads straight away; the others are
+  // fetched one at a time shortly before their turn, instead of all downloading (and decoding) at once.
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]));
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const count = heroReels.length;
 
+  // Advance the slideshow
   useEffect(() => {
-    if (prefersReduced || heroReels.length === 0) return;
-
-    // Pre-load all hero videos
-    videoRefs.current.forEach((v) => {
-      if (v) {
-        v.load();
-        v.play().catch(() => {});
-      }
-    });
-
-    if (heroReels.length < 2) return;
-
-    intervalRef.current = setInterval(() => {
+    if (prefersReduced || count < 2) return;
+    const id = setInterval(() => {
       setActiveIndex((prev) => {
-        const next = (prev + 1) % heroReels.length;
+        const next = (prev + 1) % count;
         setFadingIndex(prev);
         setTimeout(() => setFadingIndex(null), 1000);
-        // Ensure next video is playing
-        const nextVideo = videoRefs.current[next];
-        if (nextVideo) nextVideo.play().catch(() => {});
         return next;
       });
     }, CYCLE_INTERVAL);
+    return () => clearInterval(id);
+  }, [prefersReduced, count]);
 
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [prefersReduced, heroReels.length]);
+  // Make sure the active reel is mounted, prefetch the next one a little later, and
+  // play only what's visible (active + the one fading out); pause the rest.
+  useEffect(() => {
+    if (prefersReduced || count === 0) return;
+    const add = (i: number) => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+    add(activeIndex);
+    const t = count > 1 ? setTimeout(() => add((activeIndex + 1) % count), PREFETCH_AFTER) : undefined;
+    return () => clearTimeout(t);
+  }, [activeIndex, count, prefersReduced]);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === activeIndex || i === fadingIndex) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [activeIndex, fadingIndex, loaded, prefersReduced]);
 
   return (
     <section className="relative min-h-dvh flex items-center overflow-hidden">
       {/* Background reel slideshow */}
       <div className="absolute inset-0 z-0">
         {heroReels.map((reel, i) => (
+          loaded.has(i) && (
           <video
             key={reel.id}
             ref={(el) => {
@@ -59,7 +67,7 @@ export function Hero({ reels: heroReels }: { reels: Reel[] }) {
             muted
             playsInline
             loop
-            preload={i === 0 ? "auto" : "none"}
+            preload={i === activeIndex ? "auto" : "metadata"}
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
             style={{
@@ -67,6 +75,7 @@ export function Hero({ reels: heroReels }: { reels: Reel[] }) {
               zIndex: i === activeIndex ? 1 : i === fadingIndex ? 0 : -1,
             }}
           />
+          )
         ))}
         <div className="absolute inset-0 z-10 bg-gradient-to-b from-bg/60 via-bg/30 to-bg" />
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-bg/80 via-transparent to-bg/80" />
@@ -74,7 +83,7 @@ export function Hero({ reels: heroReels }: { reels: Reel[] }) {
 
       {/* Glow */}
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] opacity-20 pointer-events-none z-10"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 pointer-events-none z-10"
         style={{
           background: "radial-gradient(circle, #16C138 0%, transparent 70%)",
         }}

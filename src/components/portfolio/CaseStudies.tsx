@@ -44,7 +44,7 @@ function VisualStrip({ visuals, inView }: { visuals: Visual[]; inView: boolean }
     <div className="relative mb-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 inset-y-6 rounded-full blur-3xl opacity-30"
+        className="pointer-events-none absolute inset-x-6 inset-y-6 rounded-full opacity-30"
         style={{ background: "radial-gradient(closest-side, var(--color-brand), transparent)" }}
       />
       <div className={`relative grid gap-3 sm:gap-4 ${visuals.length === 1 ? "mx-auto max-w-[220px] grid-cols-1" : visuals.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>

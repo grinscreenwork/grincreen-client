@@ -2,7 +2,7 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useMemo } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { Poster } from "@/lib/content-types";
 
 const AUTO_DELAY = 2200;

@@ -28,7 +28,7 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-3 mb-4">
               <img
-                src="/grinscreen/logo.png"
+                src="/grinscreen/logo-sm.webp"
                 alt="GrinScreen"
                 width={40}
                 height={40}

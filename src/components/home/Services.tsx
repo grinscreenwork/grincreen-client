@@ -84,7 +84,7 @@ export function Services() {
       {/* soft ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[480px] w-[900px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[480px] w-[900px] -translate-x-1/2 rounded-full opacity-30"
         style={{
           background:
             "radial-gradient(closest-side, var(--color-deep), transparent)",

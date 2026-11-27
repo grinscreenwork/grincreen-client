@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { LazyVideo } from "@/components/media/LazyVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { aspectCss, type Reel } from "@/lib/content-types";
@@ -12,15 +12,20 @@ import Link from "next/link";
 // Play/pause is driven by the section-level IntersectionObserver so we can
 // stagger starts and enforce the concurrency cap from one place.
 
+// All reels autoplay (staggered) when the section is on screen; hovering also keeps one playing.
+const AUTOPLAY_COUNT = 6;
+
 function ShowcaseCard({
   reel,
-  playing,
+  autoPlaying,
 }: {
   reel: Reel;
-  playing: boolean;
+  autoPlaying: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoActive, setVideoActive] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const playing = autoPlaying || hovered;
 
   // Ref callback: start immediately if already marked playing when element mounts
   const setVideoRef = useCallback(
@@ -39,7 +44,12 @@ function ShowcaseCard({
   }, [playing]);
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-surface" style={{ aspectRatio: aspectCss(reel.aspect) }}>
+    <div
+      className="relative overflow-hidden rounded-lg bg-surface"
+      style={{ aspectRatio: aspectCss(reel.aspect) }}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       {/* Poster — always rendered; fades once video is decoding */}
       {reel.poster && (
       <img
@@ -98,7 +108,7 @@ export function ReelShowcase({ reels: showcaseReels }: { reels: Reel[] }) {
           timerRefs.current.forEach(clearTimeout);
           timerRefs.current = [];
 
-          for (let i = 0; i < showcaseReels.length; i++) {
+          for (let i = 0; i < Math.min(AUTOPLAY_COUNT, showcaseReels.length); i++) {
             const idx = i;
             timerRefs.current.push(
               setTimeout(() => {
@@ -179,7 +189,7 @@ export function ReelShowcase({ reels: showcaseReels }: { reels: Reel[] }) {
                 style={{ aspectRatio: aspectCss(reel.aspect) }}
               />
             ) : (
-              <ShowcaseCard reel={reel} playing={playingIndices.has(i)} />
+              <ShowcaseCard reel={reel} autoPlaying={playingIndices.has(i)} />
             )}
           </Reveal>
         ))}
